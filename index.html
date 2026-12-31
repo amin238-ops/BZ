@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>For Zeinab</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito@5/800.css">
+<style>
+body{margin:0;min-height:100vh;overflow:hidden;background:linear-gradient(160deg,#ffd9e5,#ffb3c9);font-family:Nunito,ui-rounded,system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:18px;font-weight:600;line-height:1.5;color:#4a2c2a;display:flex;align-items:center;justify-content:center;text-align:center}
+section{display:none}section.on{display:block}
+h1{font-weight:800;font-size:34px;margin:8px}
+.box{position:relative;width:180px;height:120px;margin:40px auto 20px;background:#a9c088;border:3px solid #4a2c2a;border-radius:10px;cursor:pointer;animation:b 1.4s infinite}
+.box:before{content:"";position:absolute;left:-12px;right:-12px;top:-28px;height:28px;background:#b9cf9a;border:3px solid #4a2c2a;border-radius:8px}
+.box:after{content:"💌";position:absolute;inset:0;font-size:48px;line-height:120px}
+@keyframes b{50%{transform:translateY(-10px)}}
+.w{width:280px;background:#fff8ea;border:3px solid #4a2c2a;border-radius:14px;overflow:hidden;box-shadow:5px 5px 0 #0002}
+.t{background:#b9cf9a;border-bottom:3px solid #4a2c2a;padding:5px 10px;text-align:right;font-weight:bold}
+.c{padding:16px}
+button{font:inherit;font-weight:800;margin:6px;padding:9px 18px;border:2px solid #4a2c2a;border-radius:8px;background:#b9cf9a;color:#4a2c2a}
+.n{background:#ff8fb1}
+.e{position:fixed;width:200px;z-index:2}
+#d{font-size:22px;letter-spacing:2px;margin-bottom:8px}#k{display:grid;grid-template-columns:repeat(3,1fr)}#k button{margin:3px}
+#env{cursor:pointer;animation:b 1.4s infinite}#card{display:none;animation:o .6s}#s6.open #env{display:none}#s6.open #card{display:block}@keyframes o{from{transform:scale(.2);opacity:0}}
+</style></head><body>
+<section id="s1" class="on"><div style="font-size:64px">🐱</div><h1>You've Got Mail</h1><p>It's a surprise for you, Zeinab!</p><div class="box" onclick="go('s2')"></div><p>Tap the box ♡</p></section>
+<section id="s2"><div class="w"><div class="t">— □ ✕</div><div class="c"><h3>Do you want to open it?</h3><button onclick="yes()">Yes, plz!</button><button class="n" onclick="no()">No, tnx!</button></div></div></section>
+<section id="s3"><div class="w"><div class="t">— □ ✕</div><div class="c"><h3>When is your birthday?</h3><div id="d">DD / MM / YYYY</div><div id="k"></div><button class="n" onclick="unlock()">Unlock my surprise ♡</button><div id="msg"></div></div></div></section>
+<section id="s6"><div id="env" onclick="this.parentNode.classList.add('open')"><div style="font-size:120px">✉️</div><p>Tap to open ♡</p></div><div class="w" id="card"><div class="t">💌</div><div class="c"><h2>Happy Birthday, Zeinab! 🎂</h2><p>I hope your life is always full of smiles, sweet moments and everything you love. You deserve the best! 💖</p><p>— Mamad</p></div></div></section>
+<script>
+function go(id){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===id))}
+function no(){for(let i=0;i<3;i++)setTimeout(()=>{if(!document.getElementById('s2').classList.contains('on'))return;const d=document.createElement('div');d.className='w e';d.style.left=Math.random()*Math.max(0,innerWidth-210)+'px';d.style.top=Math.random()*Math.max(0,innerHeight-170)+'px';d.innerHTML='<div class="t">Error ✕</div><div class="c">⚠️ System error!<br>"No" is not an option 😌<br><button>OK</button></div>';d.querySelector('button').onclick=()=>d.remove();document.body.appendChild(d)},i*150)}
+function yes(){document.querySelectorAll('.e').forEach(e=>e.remove());go('s3')}
+
+let v='';
+function show(){const f=(a,b,h)=>v.slice(a,b)+h.slice(v.slice(a,b).length);document.getElementById('d').textContent=f(0,2,'DD')+' / '+f(2,4,'MM')+' / '+f(4,8,'YYYY')}
+['1','2','3','4','5','6','7','8','9','C','0','⌫'].forEach(c=>{const b=document.createElement('button');b.textContent=c;b.onclick=()=>{document.getElementById('msg').textContent='';if(c==='C')v='';else if(c==='⌫')v=v.slice(0,-1);else if(v.length<8)v+=c;show()};document.getElementById('k').appendChild(b)});
+function unlock(){if(v==='01012009')go('s6');else{document.getElementById('msg').textContent='Oops, try again 🙈';v='';show()}}
+</script></body></html>
